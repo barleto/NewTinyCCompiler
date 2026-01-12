@@ -5,17 +5,16 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "C Launch",
             "type": "gdb",
-            "request": "attach",
-            "name": "Attach to gdbserver",
-            "executable": "<path to the elf/exe file relative to workspace root in order to load the symbols>",
-            "target": "X.X.X.X:9999",
-            "remote": true,
+            "request": "launch",
+            "program": "${workspaceRoot}/mybinary",
+            "miDebuggerServerAddress": "myremotehostname:1234",
             "cwd": "${workspaceRoot}",
-            "gdbpath": "path/to/your/gdb",
-            "autorun": [
-                "any gdb commands to initiate your environment, if it is needed"
-            ]
+            "externalConsole": true,
+            "linux": {
+                "MIMode": "gdb"
+            }
         }
     ]
 }

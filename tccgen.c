@@ -4190,13 +4190,15 @@ static void struct_decl(CType *type, int u)
     memset(&ad, 0, sizeof ad);
     next();
     parse_attribute(&ad);
+    
     if (tok != '{')
     {
         v = tok;
         next();
         /* struct already defined ? return it */
-        if (v < TOK_IDENT)
+        if (v < TOK_IDENT) {
             expect("struct/union/enum name");
+        }
         s = struct_find(v);
         if (s && (s->sym_scope == local_scope || tok != '{'))
         {
@@ -4226,8 +4228,9 @@ do_decl:
     }
     
     next();
-    if (s->c != -1)
+    if (s->c != -1) {
         tcc_error("struct/union/enum already defined");
+    }
     /* cannot be empty */
     /* non empty enums are not allowed */
     ps = &s->next;

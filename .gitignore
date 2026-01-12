@@ -20,7 +20,7 @@ tcc
 libtcc*.def
 
 config*.h
-config*.mak
+#config*.mak
 config.texi
 conftest*
 tags
